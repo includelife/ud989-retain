@@ -49,13 +49,10 @@ $(function(){
             view.render();
         },
         render: function(){
-            var htmlStr = '';
-            octopus.getNotes().forEach(function(note){
-                htmlStr += '<li class="note">'+
-                        note.content +
-                    '</li>';
+            var noteList = this.noteList.empty();
+            octopus.getNotes().forEach(function(note) {
+                $('<li>').addClass('note').text(note.content).appendTo(noteList);
             });
-            this.noteList.html( htmlStr );
         }
     };
 
